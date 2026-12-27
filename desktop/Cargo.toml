@@ -1,0 +1,23 @@
+[package]
+name = "kubus"
+version = "1.0.0"
+description = "Unofficial level editor for EDGE"
+edition = "2024"
+publish = false
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+percent-encoding = "2"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", default-features = false, features = ["wry", "compression", "custom-protocol"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

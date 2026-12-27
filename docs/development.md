@@ -1,13 +1,36 @@
 # Development
 
+## Run it from the source
+
+You need [Node](https://nodejs.org) 24 or newer. In the project's folder:
+
 ```
 npm install
 npm run editor
+```
+
+Then open http://127.0.0.1:5317 in a browser. This version keeps your levels in the project's `maps` folder.
+
+If EDGE is not found, set `EDGE_GAME_DIR` to the folder that holds its `levels` and `models`.
+
+## Check it
+
+```
 npm test
 npm run typecheck
 ```
 
 Some tests read the installed game, and are skipped without it. They never change it.
+
+## Build the app
+
+You also need [Rust](https://rustup.rs) and, on Windows, the C++ build tools of Visual Studio.
+
+```
+npm run desktop
+```
+
+This makes `desktop/target/release/kubus.exe`.
 
 ## Folders
 
@@ -15,6 +38,8 @@ Some tests read the installed game, and are skipped without it. They never chang
 | --- | --- |
 | `app` | The editor page |
 | `app/scene` | Its 3D view |
+| `app/desktop` | What the page uses in the desktop app |
+| `desktop` | The desktop app's window, in Rust |
 | `src/editor` | Editing, checking, picking and undo |
 | `src/simulation` | How parts and the cube move, and the search for a way to the exit |
 | `src/level` | The level format |
@@ -29,6 +54,6 @@ Some tests read the installed game, and are skipped without it. They never chang
 | `scripts` | Installing levels from a terminal |
 | `tests` | The tests |
 
-Your levels are in `maps`, which is not part of the repository. `maps/runs` holds your best runs, and `maps/pieces` your own ready-made pieces.
+Next to your levels, `runs` holds your best runs and `pieces` your own ready-made pieces.
 
 Do not add files from the game. They belong to its makers.

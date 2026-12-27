@@ -14,19 +14,16 @@ Not made or endorsed by Mobigame or Two Tribes.
 
 ## Get started
 
-You need EDGE from Steam and [Node](https://nodejs.org) 24 or newer.
+You need Windows 10 or 11, and EDGE from Steam.
 
-1. Download this project: **Code > Download ZIP**, then unpack it.
-2. Open a terminal in its folder and run:
+1. Download `Kubus.exe` from [Releases](https://github.com/arxisthingy/kubus-EDGE-level-editor/releases/latest).
+2. Open it. There is nothing to install.
 
-   ```
-   npm install
-   npm run editor
-   ```
+Windows may say it protected your PC, because the app is not signed. Choose **More info**, then **Run anyway**.
 
-3. Open http://127.0.0.1:5317 in your browser.
+Kubus finds EDGE in your Steam libraries, and asks for its folder if it does not. Your levels are kept in `Documents\Kubus\levels`.
 
-Kubus finds EDGE in your Steam libraries. If it does not, set `EDGE_GAME_DIR` to the folder that holds EDGE's `levels` and `models`.
+On Linux and macOS, or to change the code, [run it from the source](docs/development.md).
 
 ## Your first level
 
