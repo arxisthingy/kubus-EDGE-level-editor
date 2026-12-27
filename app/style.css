@@ -1,0 +1,284 @@
+/* Colors come from the game's menus: dark panel, light grey rows, orange for the chosen row.
+   One rem is ten squares of the game's lettering, so 0.1rem is the width of its lines. */
+:root {
+  --panel: #333333;
+  --panel-text: #ffffff;
+  --panel-muted: #cfcfcf;
+  --row: #dcdcdc;
+  --row-hover: #ffffff;
+  --row-text: #1c1c1c;
+  --chosen: #ffb347;
+  --scene: #10181c;
+  --warning: #ffc9b0;
+  --focus: #8fd0f2;
+  --gap: 0.5rem;
+  --arrows: none;
+  color-scheme: dark;
+  font: 16px/1.4 "Game Lettering", Bahnschrift, "Segoe UI", system-ui, sans-serif;
+  /* The game has one weight. A computed bold would smear it. */
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template: "bar bar bar" auto "tools view settings" minmax(0, 1fr) "foot foot foot" auto / 16.5rem minmax(0, 1fr) 18rem;
+  background: var(--panel);
+  color: var(--panel-text);
+  /* The game writes its English menus in small letters. */
+  text-transform: lowercase;
+}
+
+h1, h2, h3, p, ul { margin: 0; font-weight: 400; }
+h1, h2, h3, legend { font-size: 1rem; padding: 0; }
+
+#bar {
+  grid-area: bar;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1rem;
+}
+#brand { color: var(--chosen); }
+#map-title { min-width: 0; overflow-wrap: anywhere; text-transform: none; }
+#save-state { color: var(--panel-muted); }
+
+.panel { overflow-y: auto; scrollbar-width: thin; padding: 0.4rem 1rem 1.6rem; }
+/* Nothing works until the maps and the game's art are loaded. */
+[inert] { opacity: 0.4; }
+img:not([src]) { visibility: hidden; }
+.panel p, .panel li { color: var(--panel-muted); }
+section, form, #selection { display: grid; gap: var(--gap); }
+#map-panel { display: grid; gap: 1.8rem; }
+#map-panel[hidden], #selection[hidden], #marked[hidden], #pasting[hidden], .panel button[hidden], .panel [hidden] { display: none; }
+#edge-answer:empty { display: none; }
+
+footer {
+  grid-area: foot;
+  position: relative;
+  padding: 0.5rem 1rem;
+}
+/* Its height is kept, because a longer hint would resize the view and move the map under the pointer. */
+#hint { min-height: 1.7rem; align-content: center; }
+#notice { color: var(--panel-muted); }
+#help { position: absolute; right: 1rem; top: 0.5rem; }
+footer .heading-row { padding-right: 5rem; }
+
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+button, input, select {
+  font: inherit;
+  text-transform: inherit;
+  min-height: 2.1rem;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--row);
+  color: var(--row-text);
+  color-scheme: light;
+}
+button { padding: 0.3rem 0.6rem; cursor: pointer; }
+button:hover:not(:disabled) { background-color: var(--row-hover); }
+button:active:not(:disabled) { background-color: var(--chosen); }
+button:disabled { background-color: #4a4a4a; color: #bdbdbd; cursor: default; }
+button.primary { background-color: var(--chosen); }
+button.primary:hover { background-color: #ffcf8a; }
+input, select { width: 100%; padding: 0 0.5rem; }
+input { text-transform: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* The game's own up and down arrows. */
+select {
+  appearance: none;
+  padding-right: 1.8rem;
+  background-image: var(--arrows);
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+}
+input[type="range"] { accent-color: var(--chosen); min-height: 1.6rem; background: none; padding: 0; }
+input[type="number"] { appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+
+.button-row { display: flex; gap: var(--gap); }
+.button-row > button { flex: 1; }
+.button-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.button-stack { display: grid; gap: var(--gap); }
+
+legend { margin-bottom: var(--gap); }
+#tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+.tool-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
+#tools label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 1.9rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--row);
+  color: var(--row-text);
+  cursor: pointer;
+}
+#tools label:hover { background: var(--row-hover); }
+#tools label:has(:checked) { background: var(--chosen); }
+#tools label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; z-index: 1; }
+#tools input { position: absolute; opacity: 0; width: 1px; min-height: 0; }
+#tools img { width: 1.7rem; height: 1.7rem; }
+#tools span { flex: 1; }
+kbd { font: inherit; }
+
+#ready { margin-top: 1.4rem; }
+#piece-keep:not([hidden]) { display: grid; gap: var(--gap); }
+#piece-keep[hidden] { display: none; }
+#ready-pieces, #own-pieces { display: grid; gap: 1px; }
+#own-pieces { margin-top: 0.6rem; }
+#own-pieces:empty { display: none; }
+#ready-pieces button, #own-pieces button { text-align: left; }
+
+small { font-size: inherit; }
+.field { display: grid; gap: 0.2rem; color: var(--panel-muted); min-width: 0; }
+/* Ranks are capital letters in the game. */
+.times .field { text-transform: none; }
+.field-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+
+#problems { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+#problems .blocking { color: var(--warning); }
+.error { color: var(--warning); }
+.error:empty { display: none; }
+
+main { grid-area: view; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; overflow: hidden; background: var(--scene); }
+#view-area { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; }
+#view[data-tool="move"] { cursor: grab; }
+#view[data-tool="move"]:active { cursor: grabbing; }
+
+/* Solid behind the text, because the map can be white and reach any corner. */
+#message, #clock { padding: 0.3rem 0.4rem; background: var(--scene); }
+#message { position: absolute; right: 0.8rem; bottom: 4rem; max-width: calc(100% - 7.6rem); color: var(--chosen); pointer-events: none; }
+#clock { font-variant-numeric: tabular-nums; white-space: pre; }
+#balance { position: absolute; left: 0; top: 0; color: var(--chosen); font-size: 1.3rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+#balance[hidden], #timeline[hidden], #finish-answer:empty { display: none; }
+
+/* Names, slider and tracks share two columns, so the slider stands above the moment it shows. */
+#timeline { --names: 11.5rem; --share: 0; max-height: 14rem; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.4rem; padding: 0.5rem 0.8rem; background: #262626; border-top: 1px solid #4a4a4a; }
+#timeline-head, #timeline-rows { display: grid; grid-template-columns: var(--names) minmax(0, 1fr); column-gap: 0.6rem; align-items: center; }
+#timeline-time { color: var(--chosen); font-variant-numeric: tabular-nums; }
+#timeline-list { overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+#timeline-rows { position: relative; row-gap: 1px; }
+#timeline-head { scrollbar-width: thin; overflow-y: hidden; scrollbar-gutter: stable; }
+#timeline-rows button { min-height: 1.5rem; padding: 0 0.4rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#timeline-rows canvas { width: 100%; height: 0.7rem; background: #3d3d3d; }
+#timeline-rows span, #timeline-rows p { position: relative; z-index: 1; background: #262626; color: var(--panel-muted); }
+#timeline-rows p { grid-column: 1 / -1; }
+#timeline-rows::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--names) + 0.6rem + (100% - var(--names) - 0.6rem) * var(--share)); width: 2px; background: var(--panel-text); pointer-events: none; }
+#message.failed { color: var(--warning); text-transform: none; }
+#message button { margin-left: 0.4rem; pointer-events: auto; }
+#message:empty, #save-state:empty, #selection-note:empty { display: none; }
+/* Beside the map instead of over it, so it never meets the buttons at the top. */
+#height-control { position: absolute; top: 0.8rem; bottom: 4rem; left: 0.8rem; max-height: 24rem; width: 5rem; display: grid; grid-template-rows: auto auto auto minmax(3rem, 1fr) auto auto; justify-items: center; gap: 0.3rem; padding-top: 0.3rem; background: var(--scene); text-align: center; }
+#height-control[hidden] { display: none; }
+#height-control button { width: 100%; }
+#height-value { font-size: 1.3rem; line-height: 1; color: var(--chosen); font-variant-numeric: tabular-nums; }
+#height-slider { writing-mode: vertical-lr; direction: rtl; width: 1.6rem; height: 100%; min-height: 0; }
+#view-buttons, #view-corner { position: absolute; right: 0.8rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--gap); }
+#view-buttons { top: 0.8rem; left: 6.4rem; pointer-events: none; }
+#view-buttons > * { pointer-events: auto; }
+#view-corner { bottom: 0.8rem; }
+#view-angles { display: flex; gap: 1px; }
+#area-label { position: absolute; left: 0; top: 0; padding: 0 0.3rem; background: var(--scene); color: var(--chosen); white-space: nowrap; pointer-events: none; }
+#help-heading { outline: none; }
+#play-note { display: flex; align-items: center; gap: var(--gap); padding-left: 0.4rem; background: var(--scene); color: var(--chosen); }
+#area-label[hidden], #play-note[hidden] { display: none; }
+
+button.info { flex: none; width: 1.7rem; min-height: 1.7rem; padding: 0; background-color: #4a4a4a; color: var(--panel-text); }
+button.info:hover:not(:disabled) { background-color: #5a5a5a; }
+button.info[hidden] { display: none; }
+#info { inset: auto; margin: 0; width: min(24rem, calc(100vw - 2rem)); padding: 0.8rem; border: 2px solid var(--chosen); background: var(--panel); color: var(--panel-text); }
+#info p + p { margin-top: 0.5rem; }
+.heading-row { display: flex; align-items: center; gap: var(--gap); }
+.with-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--gap); }
+.with-info button.info { min-height: 2.1rem; }
+#help-dialog { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; }
+#help-dialog h3 { color: var(--chosen); }
+#help-dialog dl { margin: 0; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.2rem 1rem; }
+#help-dialog dd { margin: 0; color: var(--panel-muted); }
+
+/* The view draws the game's picture inside the area, so nothing may cover it. */
+#game-preview { position: absolute; right: 0.8rem; bottom: 3.6rem; width: min(22rem, 45%); margin: 0; border: 2px solid var(--row); pointer-events: none; }
+#game-preview[hidden] { display: none; }
+#game-preview-area { aspect-ratio: 16 / 9; }
+#game-preview-caption { padding: 0.2rem 0.4rem; background: var(--row); color: var(--row-text); }
+
+#parts, .choices { display: grid; gap: 1px; }
+#parts { color: var(--panel-muted); }
+details { background: #262626; }
+summary { display: flex; justify-content: space-between; gap: var(--gap); padding: 0.35rem 0.6rem; min-height: 2.1rem; background: #4a4a4a; color: var(--panel-text); cursor: pointer; }
+summary:hover { background: #5a5a5a; }
+#selection-groups summary { flex-wrap: wrap; white-space: nowrap; }
+summary small { margin-left: auto; white-space: normal; color: var(--panel-muted); text-align: right; }
+#parts details { display: grid; }
+#parts details > button { display: grid; width: 100%; text-align: left; margin-top: 1px; }
+#parts details > p { padding: 0.4rem 0.6rem; }
+#parts .draggable { cursor: grab; touch-action: none; }
+#parts .dragged { cursor: grabbing; background-color: var(--chosen); }
+#parts .drop-before { box-shadow: inset 0 4px var(--chosen); }
+#parts .drop-after { box-shadow: inset 0 -4px var(--chosen); }
+#selection-groups details[open] { padding-bottom: 0.6rem; }
+#selection-groups details > :not(summary) { margin: 0.5rem 0.6rem 0; }
+#selection-groups details > button { width: calc(100% - 1.2rem); }
+#selection-stepper { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
+#selection-stepper[hidden], #checkpoint-order[hidden], #remove-last[hidden] { display: none; }
+button.link { background-color: transparent; color: var(--focus); text-align: left; text-decoration: underline; padding-inline: 0; }
+button.link:hover:not(:disabled) { background-color: transparent; color: var(--row-hover); }
+#marked, #pasting { gap: 1rem; }
+#marked-build { display: grid; gap: 0.7rem; }
+#marked-build:disabled > :not(legend, p) { display: none; }
+#preview-start[aria-pressed="true"], #best-race[aria-pressed="true"]:enabled, #losses-show[aria-pressed="true"], #marked-start[aria-pressed="true"], #listen[aria-pressed="true"], #timeline-toggle[aria-pressed="true"], #view-angles [aria-pressed="true"], #height-auto[aria-pressed="true"] { background-color: var(--chosen); }
+
+.choices label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.1rem; padding: 0.1rem 0.6rem; background: var(--row); color: var(--row-text); cursor: pointer; }
+.choices label:hover { background: var(--row-hover); }
+.choices label:has(:checked) { background: var(--chosen); }
+.choices small { display: block; opacity: 0.8; }
+.choices img { width: 5rem; height: auto; margin-right: -0.6rem; }
+.choices input { width: auto; min-height: 0; }
+.choices span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+#selection { gap: 0.7rem; }
+#selection header, #marked header, #pasting header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
+#selection-name { flex: 1; white-space: nowrap; }
+#selection-note { color: var(--panel-muted); }
+#selection-groups { display: grid; gap: 1rem; }
+#selection-groups details + details { margin-top: -0.9rem; }
+.selection-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); align-items: end; }
+
+dialog {
+  width: min(24rem, calc(100vw - 2rem));
+  border: 0;
+  padding: 1.2rem;
+  background: var(--panel);
+  color: var(--panel-text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 60%); }
+dialog form { gap: 1rem; }
+#import-found { max-height: 35dvh; overflow-y: auto; }
+#import-found:empty, #import-notes:empty, #import-progress:empty, #open-note:empty { display: none; }
+#import-notes { max-height: 20dvh; overflow-y: auto; padding-left: 1.2rem; color: var(--panel-muted); text-transform: none; }
+input[type="file"] { padding: 0.35rem 0.5rem; text-transform: none; }
+::file-selector-button { font: inherit; border: 0; padding: 0.2rem 0.5rem; background: #4a4a4a; color: var(--panel-text); cursor: pointer; }
+#map-list { display: grid; gap: 1px; max-height: 50dvh; overflow-y: auto; }
+#map-list button { text-align: left; text-transform: none; }
+
+@media (max-width: 55rem) {
+  body { grid-template: "bar" auto "view" 45dvh "settings" auto "tools" auto "foot" auto / minmax(0, 1fr); height: auto; }
+  .panel:first-of-type { grid-area: tools; }
+  .panel:last-of-type { grid-area: settings; }
+  .tool-group { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  button, button.info, input, select, #tools label { min-height: 44px; }
+  button.info { width: 44px; }
+  #bar .button-row { flex-wrap: wrap; }
+  #message { bottom: 4.4rem; }
+  #height-control input { min-height: 0; }
+}

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kubus map editor</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header id="bar">
+      <p id="brand">Kubus</p>
+      <div class="button-row" inert>
+        <button type="button" id="new-map">New</button>
+        <button type="button" id="open-map">Open</button>
+        <button type="button" id="import-map">Import</button>
+        <button type="button" id="save-map" title="Ctrl+S">Save</button>
+        <button type="button" id="share-map">Share</button>
+      </div>
+      <div class="button-row" inert>
+        <button type="button" id="undo" title="Ctrl+Z">Undo</button>
+        <button type="button" id="redo" title="Ctrl+Y">Redo</button>
+      </div>
+      <h1 id="map-title">Loading</h1>
+      <p id="save-state"></p>
+    </header>
+
+    <aside class="panel" aria-label="Tools" inert>
+      <fieldset id="tools">
+        <legend>Tools</legend>
+        <div class="tool-group">
+          <label><input type="radio" name="tool" value="select" /><img alt="" width="96" height="96" /><span>Select</span><kbd>V</kbd></label>
+          <label><input type="radio" name="tool" value="move" /><img alt="" width="96" height="96" /><span>Move</span><kbd>M</kbd></label>
+          <label><input type="radio" name="tool" value="erase" /><img alt="" width="96" height="96" /><span>Erase</span><kbd>2</kbd></label>
+        </div>
+        <div class="tool-group">
+          <label><input type="radio" name="tool" value="block" checked /><img alt="" width="96" height="96" /><span>Block</span><kbd>1</kbd></label>
+          <label><input type="radio" name="tool" value="spawn" /><img alt="" width="96" height="96" /><span>Start</span><kbd>3</kbd></label>
+          <label><input type="radio" name="tool" value="exit" /><img alt="" width="96" height="96" /><span>Exit</span><kbd>4</kbd></label>
+          <label><input type="radio" name="tool" value="prism" /><img alt="" width="96" height="96" /><span>Prism</span><kbd>5</kbd></label>
+        </div>
+        <div class="tool-group">
+          <label><input type="radio" name="tool" value="platform" /><img alt="" width="96" height="96" /><span>Platform</span><kbd>6</kbd></label>
+          <label><input type="radio" name="tool" value="falling" /><img alt="" width="96" height="96" /><span>Falling</span><kbd>7</kbd></label>
+          <label><input type="radio" name="tool" value="button" /><img alt="" width="96" height="96" /><span>Button</span><kbd>8</kbd></label>
+          <label><input type="radio" name="tool" value="bumper" /><img alt="" width="96" height="96" /><span>Bumper</span><kbd>9</kbd></label>
+          <label><input type="radio" name="tool" value="checkpoint" /><img alt="" width="96" height="96" /><span>Checkpoint</span><kbd>0</kbd></label>
+          <label><input type="radio" name="tool" value="resizer" /><img alt="" width="96" height="96" /><span>Resizer</span><kbd>R</kbd></label>
+          <label><input type="radio" name="tool" value="camera" /><img alt="" width="96" height="96" /><span>Camera</span><kbd>C</kbd></label>
+          <label><input type="radio" name="tool" value="shadow" /><img alt="" width="96" height="96" /><span>Shadow</span><kbd>H</kbd></label>
+        </div>
+      </fieldset>
+      <section id="ready" aria-labelledby="ready-heading">
+        <h2 id="ready-heading">Ready-made</h2>
+        <div id="ready-pieces"></div>
+        <div id="own-pieces" role="group" aria-label="Pieces you kept"></div>
+      </section>
+    </aside>
+
+    <main>
+      <div id="view-area">
+      <canvas id="view" aria-label="3D view of the map"></canvas>
+      <output id="balance" aria-hidden="true" hidden></output>
+      <p id="message" role="status"></p>
+      <figure id="game-preview" hidden>
+        <div id="game-preview-area"></div>
+        <figcaption id="game-preview-caption"></figcaption>
+      </figure>
+      <output id="area-label" aria-hidden="true" hidden></output>
+      <div id="height-control" role="group" aria-labelledby="height-label" title="Shift-scroll, or Page Up and Page Down" hidden>
+        <span id="height-label">Height</span>
+        <output id="height-value"></output>
+        <button type="button" id="height-up" aria-label="Up">+</button>
+        <input type="range" id="height-slider" min="1" max="8" step="1" />
+        <button type="button" id="height-down" aria-label="Down">-</button>
+        <button type="button" id="height-auto" aria-pressed="true" title="Goes on what you point at. Escape">Auto</button>
+      </div>
+      <div id="view-buttons" inert>
+        <output id="clock" hidden></output>
+        <button type="button" id="play" title="P">Play</button>
+        <button type="button" id="stop" title="Escape" disabled>Stop</button>
+        <button type="button" id="timeline-toggle" aria-pressed="false" aria-controls="timeline">Timeline</button>
+        <p id="play-note" hidden>Not exactly like EDGE <button type="button" class="info" popovertarget="info" aria-label="About how Play differs from EDGE" data-info="Play imitates EDGE. Its rules were measured from the real game, but not all of them.&#10;Timing, physics, the camera and looks can differ, so a route or ride that works here can fail there.&#10;To be sure, install the map and play it in EDGE.">?</button></p>
+      </div>
+      <div id="view-corner" inert>
+        <div id="view-angles" role="group" aria-label="View from">
+          <button type="button" data-angle="game" data-key="g" title="G" aria-pressed="true">3D</button>
+          <button type="button" data-angle="top" data-key="t" title="T" aria-pressed="false">Top</button>
+          <button type="button" data-angle="front" data-key="f" title="F" aria-pressed="false">Front</button>
+          <button type="button" data-angle="side" data-key="e" title="E" aria-pressed="false">Side</button>
+        </div>
+        <button type="button" id="reset-view" title="Shows the whole map">Fit</button>
+      </div>
+      </div>
+      <section id="timeline" aria-label="Timeline" hidden>
+        <div id="timeline-head">
+          <output id="timeline-time">0.0 s</output>
+          <input type="range" id="timeline-slider" min="0" max="900" value="0" step="1" aria-label="Moment" />
+        </div>
+        <div id="timeline-list">
+          <div id="timeline-rows"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="panel" aria-label="Settings" inert>
+      <div id="map-panel">
+      <section aria-labelledby="check-heading">
+        <h2 id="check-heading">Map check</h2>
+        <ul id="problems" aria-live="polite"></ul>
+        <button type="button" id="finish-start">Can it be finished?</button>
+        <p id="finish-answer" aria-live="polite"></p>
+        <button type="button" id="finish-exit" hidden>Watch the way to the exit</button>
+        <button type="button" id="finish-prisms" hidden>Watch it take every prism</button>
+      </section>
+
+      <section aria-labelledby="runs-heading">
+        <h2 id="runs-heading">Your runs</h2>
+        <p id="best-run"></p>
+        <div id="best-actions" class="button-pairs" hidden>
+          <button type="button" id="best-race" aria-pressed="true" title="A see-through cube repeats the best run while you play">Race it</button>
+          <button type="button" id="best-watch">Watch it</button>
+          <button type="button" id="best-ranks" title="S+ becomes this time, and the others follow">Set ranks</button>
+          <button type="button" id="best-forget">Forget it</button>
+        </div>
+        <p id="losses"></p>
+        <div id="loss-actions" class="button-pairs" hidden>
+          <button type="button" id="losses-show" aria-pressed="false" title="The redder, the more often. Each block shows how often the cube was lost from it">Show where</button>
+          <button type="button" id="losses-forget">Start over</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="edge-heading">
+        <h2 id="edge-heading">Edge time</h2>
+        <button type="button" id="edge-start">Find edge time</button>
+        <p id="edge-answer" aria-live="polite"></p>
+        <div id="edge-rides" class="button-stack"></div>
+        <button type="button" id="edge-hide" hidden>Hide the rides</button>
+      </section>
+
+      <form id="settings">
+        <h2>Settings</h2>
+        <label class="field">Title<input name="title" maxlength="60" autocomplete="off" /></label>
+        <div class="field-row">
+          <label class="field">Width<input name="width" type="number" required /></label>
+          <label class="field">Length<input name="length" type="number" required /></label>
+          <label class="field">Height<input name="height" type="number" required /></label>
+        </div>
+        <div class="with-info"><label class="field">Block color
+          <select name="theme">
+            <option value="0">White</option>
+            <option value="1">Light grey</option>
+            <option value="2">Slate</option>
+            <option value="3">Dark</option>
+          </select>
+        </label><button type="button" class="info" popovertarget="info" aria-label="About block color" data-info="The darker the blocks, the brighter EDGE flashes at a prism. White hardly flashes.">?</button></div>
+        <label class="field">Music<select name="music"></select></label>
+        <button type="button" id="listen" aria-pressed="false">Listen</button>
+        <label class="field">Zoom at the start<select name="zoom"></select></label>
+        <div class="with-info"><label class="field">Lens at the start<input name="lens" type="number" min="1" max="120" required /></label><button type="button" class="info" popovertarget="info" aria-label="About the lens" data-info="22 is normal. A smaller lens makes the map look flat, a larger one makes it look deep.">?</button></div>
+        <button type="button" id="preview-start" aria-pressed="false">Preview the start</button>
+        <fieldset class="field-row times">
+          <legend>Rank times in seconds</legend>
+          <label class="field">S+<input name="rank" type="number" min="1" max="65535" required /></label>
+          <label class="field">S<input name="rank" type="number" min="1" max="65535" required /></label>
+          <label class="field">A<input name="rank" type="number" min="1" max="65535" required /></label>
+          <label class="field">B<input name="rank" type="number" min="1" max="65535" required /></label>
+          <label class="field">C<input name="rank" type="number" min="1" max="65535" required /></label>
+        </fieldset>
+      </form>
+
+      <section aria-labelledby="parts-heading">
+        <h2 id="parts-heading">Parts</h2>
+        <div id="parts"></div>
+      </section>
+
+      <section aria-labelledby="install-heading">
+        <div class="heading-row"><h2 id="install-heading">Play it in EDGE</h2><button type="button" class="info" popovertarget="info" aria-label="About installing" data-info="Close EDGE first. The map is saved, then added at the end of the bonus levels. The game's own maps are not changed, and you can remove the map here again.">?</button></div>
+        <div class="button-stack">
+          <button type="button" id="install-steam">Install in EDGE</button>
+          <button type="button" id="uninstall-steam" hidden>Remove from EDGE</button>
+          <button type="button" id="install-copy" hidden>Install in test copy</button>
+          <button type="button" id="uninstall-copy" hidden>Remove from test copy</button>
+        </div>
+      </section>
+      </div>
+      <section id="pasting" aria-labelledby="pasting-name" hidden>
+        <header>
+          <h2 id="pasting-name"></h2>
+          <button type="button" id="pasting-close">Done</button>
+        </header>
+        <p id="pasting-note"></p>
+        <div class="button-pairs">
+          <button type="button" id="pasting-turn" title="R">Turn</button>
+          <button type="button" id="pasting-mirror" title="F">Mirror</button>
+        </div>
+        <form id="piece-keep" hidden>
+          <label class="field">Name<input id="piece-name" required autocomplete="off" /></label>
+          <button type="submit">Keep in Ready-made</button>
+        </form>
+        <button type="button" id="piece-remove" hidden>Remove from Ready-made</button>
+      </section>
+      <section id="marked" aria-labelledby="marked-name" hidden>
+        <header>
+          <h2 id="marked-name"></h2>
+          <button type="button" id="marked-close">Close</button>
+        </header>
+        <div class="button-pairs">
+          <button type="button" id="marked-copy" title="Ctrl+C, then Ctrl+V">Copy</button>
+          <button type="button" id="marked-cut" title="Ctrl+X, then Ctrl+V">Cut</button>
+          <button type="button" id="marked-turn">Turn</button>
+          <button type="button" id="marked-mirror">Mirror</button>
+        </div>
+        <button type="button" id="marked-platform">Make one platform</button>
+        <fieldset id="marked-build">
+          <legend>Let them build themselves</legend>
+          <p id="marked-note"></p>
+          <button type="button" id="marked-start" aria-pressed="false">Choose the first block</button>
+          <label class="field">Order
+            <select id="marked-order">
+              <option value="spread">Every way at once</option>
+              <option value="line">One long line</option>
+              <option value="row" id="marked-order-row">A whole row at a time</option>
+            </select>
+          </label>
+          <label class="field">Time for each block (sec)<input type="number" id="marked-pace" min="0.03" max="10" step="any" /></label>
+          <label class="field"><span>Already there at the start, 1 to <span id="marked-there-limit"></span></span><input type="number" id="marked-there" min="1" value="1" /></label>
+          <button type="button" id="marked-make-build" class="primary">Make them platforms</button>
+        </fieldset>
+      </section>
+      <div id="selection" hidden>
+        <header>
+          <h2 id="selection-name"></h2>
+          <button type="button" id="selection-info" class="info" popovertarget="info" aria-label="About this part" data-info="" hidden>?</button>
+          <button type="button" id="selection-close">Close</button>
+        </header>
+        <div id="selection-stepper">
+          <button type="button" id="previous-part" aria-label="Previous part">Prev</button>
+          <span id="selection-place"></span>
+          <button type="button" id="next-part" aria-label="Next part">Next</button>
+        </div>
+        <p id="selection-note"></p>
+        <div id="checkpoint-order" class="button-pairs" hidden>
+          <button type="button" id="checkpoint-earlier">Earlier in order</button>
+          <button type="button" id="checkpoint-later">Later in order</button>
+        </div>
+        <button type="button" id="preview-part"></button>
+        <div id="selection-actions" class="button-stack"></div>
+        <button type="button" id="remove-last" title="Backspace" hidden></button>
+        <div id="selection-groups"></div>
+        <button type="button" id="selection-to-blocks">Turn into blocks</button>
+        <button type="button" id="selection-remove" title="Delete"></button>
+      </div>
+    </aside>
+
+    <footer>
+      <div class="heading-row"><p id="hint"></p><button type="button" id="hint-info" class="info" popovertarget="info" aria-label="About this tool and moving the view" data-info="" hidden>?</button></div>
+      <button type="button" id="help" title="?">Help</button>
+      <p id="notice">Unofficial. Not made or endorsed by Mobigame or Two Tribes.</p>
+    </footer>
+
+    <dialog id="new-dialog" aria-labelledby="new-heading">
+      <form method="dialog">
+        <h2 id="new-heading">New map</h2>
+        <label class="field">Title<input name="title" maxlength="60" required autocomplete="off" /></label>
+        <div class="field-row">
+          <label class="field">Width<input name="width" type="number" value="16" required /></label>
+          <label class="field">Length<input name="length" type="number" value="10" required /></label>
+          <label class="field">Height<input name="height" type="number" value="4" required /></label>
+        </div>
+        <fieldset class="choices">
+          <legend>Start with</legend>
+          <label><input type="radio" name="floor" value="full" checked /><span>A full floor</span></label>
+          <label><input type="radio" name="floor" value="empty" /><span>Empty, only start and exit</span></label>
+        </fieldset>
+        <p class="error" role="alert"></p>
+        <div class="button-row">
+          <button type="button" class="cancel">Cancel</button>
+          <button type="submit" value="create" class="primary">Create map</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="open-dialog" aria-labelledby="open-heading">
+      <form method="dialog">
+        <h2 id="open-heading">Open map</h2>
+        <fieldset class="choices">
+          <legend>Show</legend>
+          <label><input type="radio" name="source" value="own" checked /><span>My maps</span></label>
+          <label><input type="radio" name="source" value="official" /><span>The game's maps</span></label>
+        </fieldset>
+        <p id="open-note"></p>
+        <input type="search" id="map-search" aria-label="Search by title" placeholder="Search by title" autocomplete="off" />
+        <div id="map-list"></div>
+        <div class="button-row"><button type="button" class="cancel">Cancel</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="import-dialog" aria-labelledby="import-heading">
+      <form method="dialog">
+        <div class="heading-row"><h2 id="import-heading">Import maps</h2><button type="button" class="info" popovertarget="info" aria-label="About the files" data-info="From Kubus: a shared .kubus map.&#10;From EdgeTool: an .edgemod package, .bin levels, or a decompiled .xml together with all of its .png images.">?</button></div>
+        <input type="file" id="import-files" aria-label="Files to import" multiple accept=".kubus,.edgemod,.7z,.zip,.bin,.xml,.png" />
+        <p id="import-progress" role="status"></p>
+        <fieldset id="import-found" class="choices"></fieldset>
+        <ul id="import-notes"></ul>
+        <label class="field" id="import-install">Then
+          <select name="target">
+            <option value="none">Only add them to my maps</option>
+            <option value="steam">Install them in EDGE</option>
+            <option value="copy" id="import-to-copy" hidden disabled>Install them in the test copy</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button type="button" class="cancel">Cancel</button>
+          <button type="submit" value="import" id="import-button" class="primary" disabled>Import</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="info" popover role="status"></div>
+
+    <dialog id="help-dialog" aria-labelledby="help-heading">
+      <form method="dialog">
+        <h2 id="help-heading" tabindex="-1" autofocus>Help</h2>
+        <h3>View</h3>
+        <dl>
+          <dt>G T F E</dt><dd>3D, top, front, side</dd>
+          <dt>Right-drag</dt><dd>Turn it in 3D, move it in the flat views</dd>
+          <dt>Middle-drag</dt><dd>Move it</dd>
+          <dt>Scroll</dt><dd>Zoom</dd>
+        </dl>
+        <h3>Height</h3>
+        <dl>
+          <dt>Slider</dt><dd>Choose the height or row to work in</dd>
+          <dt>Shift-scroll</dt><dd>One step up or down</dd>
+          <dt>Page Up, Page Down</dt><dd>The same, or moves what you selected</dd>
+          <dt>Escape</dt><dd>Back to Auto: things go on what you point at</dd>
+        </dl>
+        <h3>Edit</h3>
+        <dl>
+          <dt>Arrow keys</dt><dd>Move what you selected</dd>
+          <dt>Shift-drag</dt><dd>Mark blocks, with the Move tool</dd>
+          <dt>Ctrl+C, X, V</dt><dd>Copy, cut, paste</dd>
+          <dt>Ctrl+Z, Ctrl+Y</dt><dd>Undo, redo</dd>
+          <dt>Delete</dt><dd>Remove what you selected</dd>
+        </dl>
+        <h3>Play</h3>
+        <dl>
+          <dt>P</dt><dd>Play or pause</dd>
+          <dt>Arrow keys, WASD</dt><dd>Roll the cube</dd>
+          <dt>Escape</dt><dd>Stop</dd>
+        </dl>
+        <p>Play imitates EDGE and is not exact. Test a map in EDGE before you share it.</p>
+        <div class="button-row"><button type="submit" value="close" class="primary">Close</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-heading">
+      <form method="dialog">
+        <h2 id="confirm-heading"></h2>
+        <p id="confirm-text"></p>
+        <div class="button-row">
+          <button type="button" class="cancel">Cancel</button>
+          <button type="submit" value="confirm" id="confirm-button" class="primary"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
