@@ -213,10 +213,10 @@ export class RunPanel {
       return "No finished run yet. Press Play and reach the exit.";
     }
     if (!usableRun) {
-      return "The map has changed, and the best run no longer reaches the exit.";
+      return "The level has changed, and the best run no longer reaches the exit.";
     }
     if (best.isShared) {
-      return `The run that came with this map: ${describeRun(usableRun)}.`;
+      return `The run that came with this level: ${describeRun(usableRun)}.`;
     }
     return `Your best run: ${describeRun(usableRun)}.`;
   }

@@ -59,10 +59,10 @@ function parseContent(bytes: Uint8Array): Record<string, unknown> {
   try {
     content = JSON.parse(new TextDecoder().decode(bytes));
   } catch (cause) {
-    throw new Error("This is not a shared map, or it is damaged", { cause });
+    throw new Error("This is not a shared level, or it is damaged", { cause });
   }
   if (typeof content !== "object" || content === null || !("format" in content) || content.format !== FORMAT) {
-    throw new Error("This is not a shared map");
+    throw new Error("This is not a shared level");
   }
   return content as Record<string, unknown>;
 }
@@ -100,10 +100,10 @@ function readKeys(value: unknown, notes: string[]): string | null {
 export function readSharedMap(bytes: Uint8Array): SharedMap & { notes: string[] } {
   const content = parseContent(bytes);
   if (content["version"] !== VERSION) {
-    throw new Error("This map was shared by a newer version of Kubus");
+    throw new Error("This level was shared by a newer version of Kubus");
   }
   if (typeof content["level"] !== "string") {
-    throw new Error("There is no map in this file");
+    throw new Error("There is no level in this file");
   }
   const notes: string[] = [];
   return {

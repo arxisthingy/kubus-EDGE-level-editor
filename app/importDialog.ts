@@ -15,9 +15,9 @@ export type ImportAnswer = { maps: FoundMap[]; target: ImportTarget };
 
 function countMaps(count: number): string {
   if (count === 1) {
-    return "1 map found.";
+    return "1 level found.";
   }
-  return `${count} maps found.`;
+  return `${count} levels found.`;
 }
 
 /** Played again, because a stored time could be faked. */

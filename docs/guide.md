@@ -1,30 +1,30 @@
 # Guide
 
-[Maps](#maps) · [Views and height](#views-and-height) · [Moving and copying](#moving-and-copying) · [Moving parts](#moving-parts) · [Playing](#playing) · [Runs and ranks](#runs-and-ranks) · [Camera, music and prisms](#camera-music-and-prisms)
+[Levels](#levels) · [Views and height](#views-and-height) · [Moving and copying](#moving-and-copying) · [Moving parts](#moving-parts) · [Playing](#playing) · [Runs and ranks](#runs-and-ranks) · [Camera, music and prisms](#camera-music-and-prisms)
 
 On a Mac, use Cmd in place of Ctrl, and the delete key to remove things.
 
-## Maps
+## Levels
 
 | Button | What it does |
 | --- | --- |
 | New | Starts with a full floor, or with only the ground under the start and exit. |
-| Open | Lists your maps and the official ones. An official map opens as a copy. |
+| Open | Lists your levels and the official ones. An official level opens as a copy. |
 | Import | Reads `.kubus`, `.bin` and `.edgemod` files, and EdgeTool `.xml` levels together with their `.png` images. |
-| Share | Saves one `.kubus` file with the map, a picture and your best run. |
+| Share | Saves one `.kubus` file with the level, a picture and your best run. |
 
-From an `.edgemod` package only the maps are taken, not its textures, sounds or models.
+From an `.edgemod` package only the levels are taken, not its textures, sounds or models.
 
 ## Views and height
 
 | View | Key | What it shows |
 | --- | --- | --- |
-| 3D | G | The map as in the game. Right-drag turns it. |
+| 3D | G | The level as in the game. Right-drag turns it. |
 | Top | T | Straight down. Everything above the chosen height is hidden. |
 | Front | F | One row at a time, from the front. |
 | Side | E | One row at a time, from the side. |
 
-In the flat views, right-drag moves the view. `Fit` shows the whole map.
+In the flat views, right-drag moves the view. `Fit` shows the whole level.
 
 New things go on what you point at. To place them in mid-air, choose a height:
 
@@ -32,7 +32,7 @@ New things go on what you point at. To place them in mid-air, choose a height:
 - `Auto` or Escape goes back to the ground.
 - The height is that of a block's top, so the floor is 1.
 
-Shift and scroll while you drag makes a shape taller. Building above the map makes it higher, up to 32.
+Shift and scroll while you drag makes a shape taller. Building above the level makes it higher, up to 32.
 
 ## Moving and copying
 
@@ -44,11 +44,11 @@ With **Move** (M):
 
 | Keys | What they do |
 | --- | --- |
-| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut, paste, also into another map |
+| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut, paste, also into another level |
 | R, F | Turn or mirror the copy you are placing |
 | Ctrl+Z, Ctrl+Y | Undo, redo |
 
-**Ready-made** has stairs, a lift, a door with a button and more. While you hold a copy, `Keep in Ready-made` adds it there for all your maps.
+**Ready-made** has stairs, a lift, a door with a button and more. While you hold a copy, `Keep in Ready-made` adds it there for all your levels.
 
 ## Moving parts
 
@@ -82,11 +82,11 @@ The game counts 30 ticks per second.
 - A roll takes 10 ticks.
 - Official platforms often take 6 ticks per block.
 - A bumper repeats after its `Then every` time plus 6 ticks.
-- A stop with a travel time of 0 is never reached. The map check points it out.
+- A stop with a travel time of 0 is never reached. The level check points it out.
 
 ## Playing
 
-**Play** (P) runs the map. Roll the cube with the arrow keys or W, A, S and D. Escape stops.
+**Play** (P) runs the level. Roll the cube with the arrow keys or W, A, S and D. Escape stops.
 
 You can also click a button, a falling platform or a shadow cube's area to set it off.
 
@@ -98,8 +98,8 @@ The rules were measured from recordings of the game. Three things were not: how 
 
 ## Runs and ranks
 
-- Your fastest run is kept for each map. `Race it` shows it as a see-through cube, `Watch it` plays it again.
-- `Set ranks` makes your time the S+ time and spaces the other ranks as the official maps do.
+- Your fastest run is kept for each level. `Race it` shows it as a see-through cube, `Watch it` plays it again.
+- `Set ranks` makes your time the S+ time and spaces the other ranks as the official levels do.
 - `Show where` colors the blocks where the cube was lost.
 - `Find edge time` tries every moving part and marks where riding it earns edge time.
 

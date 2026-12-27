@@ -85,7 +85,7 @@ export class OwnPieces {
     }
     const isSure = await askToConfirm({
       heading: `Remove ${piece.name}?`,
-      text: "It is deleted from Ready-made. Copies that are already in your maps stay.",
+      text: "It is deleted from Ready-made. Copies that are already in your levels stay.",
       button: "Remove",
     });
     if (!isSure) {

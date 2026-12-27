@@ -100,7 +100,7 @@ export class TimelinePanel {
     this.rows.replaceChildren(...ordered.flatMap((row) => this.createRow(row)));
     if (rows.length === 0) {
       const note = document.createElement("p");
-      note.textContent = "Nothing on this map moves.";
+      note.textContent = "Nothing on this level moves.";
       this.rows.append(note);
     }
     this.showTime(this.player.ticks);

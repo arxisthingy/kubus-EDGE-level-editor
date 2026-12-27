@@ -124,8 +124,8 @@ function createOutsideRules(level: Level): Rule[] {
   ] as const;
   return names.map(([kind, one, several]) => ({
     kind,
-    one: `${one} # is outside the map.`,
-    several: `${several} # are outside the map.`,
+    one: `${one} # is outside the level.`,
+    several: `${several} # are outside the level.`,
     isBroken: (index) => isBesideMap(level.size, getElementPosition(level, { kind, index })),
   }));
 }

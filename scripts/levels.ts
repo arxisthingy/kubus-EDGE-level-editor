@@ -13,11 +13,11 @@ import { MapLibrary } from "../src/service/mapLibrary.ts";
 
 const MAPS_FOLDER = resolve(import.meta.dirname, "..", "maps");
 const STEAM_TARGET = "steam";
-const USAGE = `Usage: node scripts/maps.ts <command>
+const USAGE = `Usage: node scripts/levels.ts <command>
   copy <new folder>               copy the Steam game for testing
-  install <steam | folder> <map name>
-  uninstall <steam | folder> <map name>
-  list <steam | folder>           show the maps this tool installed`;
+  install <steam | folder> <level name>
+  uninstall <steam | folder> <level name>
+  list <steam | folder>           show the levels this tool installed`;
 
 type Target = { folder: string; allowOriginalGame: boolean };
 
@@ -49,7 +49,7 @@ async function uninstall(target: string, mapName: string): Promise<void> {
 async function list(target: string): Promise<void> {
   const { folder } = parseTarget(target);
   const installedMaps = await readInstalledMaps(folder);
-  console.log(`${installedMaps.length} custom maps in ${folder}`);
+  console.log(`${installedMaps.length} custom levels in ${folder}`);
   for (const { name, levelId } of installedMaps) {
     console.log(`  ${name} (ID ${levelId})`);
   }

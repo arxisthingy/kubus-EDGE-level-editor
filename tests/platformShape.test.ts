@@ -52,7 +52,7 @@ test("the pieces are still one platform after saving and opening", () => {
   assert.equal(listMembers(readLevel(bytes), 0).length, 4);
 });
 
-test("the pieces stay together while the map plays", () => {
+test("the pieces stay together while the level plays", () => {
   const { level } = createSession();
   const simulation = new MapSimulation(level);
   const [first, ...others] = listMembers(level, 0);
@@ -169,7 +169,7 @@ test("pointing at any piece finds the platform", () => {
   assert.deepEqual(getHitSide({ origin: { x: 5, y: 0.5, z: 0.6 }, direction: { x: -1, y: 0, z: 0.01 } }, box), { x: 1, y: 0, z: 0 });
 });
 
-test("a smaller map keeps the pieces that still fit", () => {
+test("a smaller level keeps the pieces that still fit", () => {
   const session = createSession();
   session.edit((level) => setShapeSize(level, 0, { x: 10, y: 1, z: 1 }));
   session.edit((level) => resizeMap(level, { width: 8, length: 10, height: 5 }));

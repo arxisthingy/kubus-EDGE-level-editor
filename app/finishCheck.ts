@@ -20,9 +20,9 @@ function describeAnswer({ triedCount, exitRoute, fullRoute, mostPrisms, isDone, 
   if (!exitRoute) {
     if (hasTriedAll) {
       // A few official maps end up here too, although they can be finished.
-      return "No way to the exit was found, and the check has nothing left to try. Probably something is missing, though a few maps need a trick it does not know.";
+      return "No way to the exit was found, and the check has nothing left to try. Probably something is missing, though a few levels need a trick it does not know.";
     }
-    return "No way to the exit was found in time. That does not mean there is none: long or tricky maps can be too much for this check.";
+    return "No way to the exit was found in time. That does not mean there is none: long or tricky levels can be too much for this check.";
   }
   const exitText = `Yes, the exit can be reached in ${describeTime(exitRoute)}.`;
   if (prismCount === 0) {

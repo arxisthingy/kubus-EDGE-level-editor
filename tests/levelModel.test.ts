@@ -67,7 +67,7 @@ test("a single block has its three visible faces and survives a save", () => {
   assert.deepEqual(readModel(writeModel(model)).meshes, model.meshes);
 });
 
-test("a map too large for one mesh is split", () => {
+test("a level too large for one mesh is split", () => {
   const level = createSmallLevel(120, 120);
   level.collisionLayers[0]!.bytes.fill(0xff);
   const { meshes } = createLevelModel(level, "test_map");

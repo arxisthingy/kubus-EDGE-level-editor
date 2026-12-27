@@ -164,7 +164,7 @@ test("the check names parts that would do nothing", () => {
   ]);
 });
 
-test("the check names parts outside the map, but not platforms", () => {
+test("the check names parts outside the level, but not platforms", () => {
   const level = createMap();
   placeElement(level, "resizer", { x: 2, y: 2, z: 1 });
   placeElement(level, "platform", { x: 5, y: 2, z: 1 });
@@ -172,7 +172,7 @@ test("the check names parts outside the map, but not platforms", () => {
   moveElement(level, { kind: "platform", index: 0 }, { x: SIZE.width, y: 2, z: 1 });
   assert.deepEqual(
     checkMap(level).map((problem) => problem.message),
-    ["Resizer 1 is outside the map."],
+    ["Resizer 1 is outside the level."],
   );
 });
 

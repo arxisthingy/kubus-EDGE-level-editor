@@ -10,13 +10,13 @@ import { createSampleLevel } from "./sampleLevel.ts";
 
 const SIZE = { width: 8, length: 6, height: 3 };
 
-test("a new map is playable as it is", () => {
+test("a new level is playable as it is", () => {
   const level = createNewMap(9001, "test", SIZE);
   assert.deepEqual(checkMap(level), []);
   assert.deepEqual(findLanding(level), { x: 1, y: 3, z: 1 });
 });
 
-test("filling and erasing work from any corner and stay inside the map", () => {
+test("filling and erasing work from any corner and stay inside the level", () => {
   const level = createNewMap(9001, "test", SIZE);
   fillBlocks(level, { from: { x: 20, y: 2, z: 1 }, to: { x: 6, y: 0, z: 1 } });
   assert.ok(isBlockAt(level, { x: 7, y: 0, z: 1 }));
@@ -68,7 +68,7 @@ test("the check reports a missing landing, a bad exit and floating prisms", () =
   assert.match(checkMap(level)[2]!.message, /inside a block/);
 });
 
-test("undo, redo and unsaved changes follow the map", () => {
+test("undo, redo and unsaved changes follow the level", () => {
   const session = new EditorSession("test", createSampleLevel(), true);
   const original = session.bytes;
   let notifications = 0;
@@ -105,7 +105,7 @@ test("picking finds the hit block and the free cell in front of it", () => {
   assert.equal(pickCell(level, { origin: { x: 20, y: 3.5, z: 0.2 }, direction: { x: -1, y: 0, z: 0 } }), null);
 });
 
-test("picking reaches the empty floor of the map and slanted rays agree with small steps", () => {
+test("picking reaches the empty floor of the level and slanted rays agree with small steps", () => {
   const level = createNewMap(9001, "test", SIZE);
   eraseBlocks(level, { from: { x: 2, y: 2, z: 0 }, to: { x: 2, y: 2, z: 0 } });
   fillBlocks(level, { from: { x: 4, y: 3, z: 1 }, to: { x: 5, y: 3, z: 2 } });
@@ -129,13 +129,13 @@ test("picking reaches the empty floor of the map and slanted rays agree with sma
   }
 });
 
-test("dragging stays on its layer and inside the map", () => {
+test("dragging stays on its layer and inside the level", () => {
   const ray = { origin: { x: 50, y: 2.5, z: 9 }, direction: { x: 0, y: 0, z: -1 } };
   assert.deepEqual(pickOnLayer(SIZE, ray, 1, 1), { x: 7, y: 2, z: 1 });
   assert.equal(pickOnLayer(SIZE, { ...ray, direction: { x: 1, y: 0, z: 0 } }, 1, 1), null);
 });
 
-test("map names are safe file names and do not repeat", () => {
+test("level names are safe file names and do not repeat", () => {
   assert.equal(createMapName("Café  Run!", []), "custom_cafe_run");
   assert.equal(createMapName("../..", []), "custom_map");
   assert.equal(createMapName("a", ["custom_A", "custom_a_2"]), "custom_a_3");

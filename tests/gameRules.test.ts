@@ -182,7 +182,7 @@ test("one camera zone can change the zoom and the lens", () => {
   assert.deepEqual(session.bytes, single);
 });
 
-test("a map can start with a zoom and a lens together", () => {
+test("a level can start with a zoom and a lens together", () => {
   const level: Level = createNewMap(9002, "test", SIZE);
   setStartCamera(level, 3, 60);
   assert.deepEqual([level.zoom, level.camera], [-3, { value: 60, valueIsAngle: true }]);

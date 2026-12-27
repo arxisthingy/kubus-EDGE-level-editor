@@ -18,12 +18,12 @@ import { saveFile } from "./pageService.ts";
 
 const UNSAVED_WARNING = {
   heading: "Discard your changes?",
-  text: "This map has changes that are not saved.",
+  text: "This level has changes that are not saved.",
   button: "Discard changes",
 };
 const STEAM_WARNING = {
   heading: "Install in EDGE?",
-  text: "This adds to the bonus levels of your Steam version of the game. The game's own maps are not changed.",
+  text: "This adds to the bonus levels of your Steam version of the game. The game's own levels are not changed.",
   button: "Install in EDGE",
 };
 const TARGET_NAMES: Record<InstallTarget, string> = { steam: "EDGE", copy: "the test copy" };
@@ -32,9 +32,9 @@ export type ShareSource = { takePicture: () => Promise<Uint8Array>; getBestKeys:
 
 function describeImport(addedCount: number, chosenCount: number): string {
   if (chosenCount === 1 && addedCount === 1) {
-    return "The map was added to your maps.";
+    return "The level was added to your levels.";
   }
-  return `${addedCount} of ${chosenCount} maps were added to your maps.`;
+  return `${addedCount} of ${chosenCount} levels were added to your levels.`;
 }
 
 export class MapFiles {
@@ -61,7 +61,7 @@ export class MapFiles {
     const name = createMapName(answer.title, maps.map((map) => map.name));
     this.session.open(name, createNewMap(freeLevelId, answer.title, answer.size, answer.floor), false);
     this.hasFile = false;
-    return "New map created. Save it to keep it.";
+    return "New level created. Save it to keep it.";
   }
 
   async open(): Promise<string | null> {
@@ -114,7 +114,7 @@ export class MapFiles {
     if (!(await saveFile(name + SHARED_MAP_EXTENSION, text))) {
       return null;
     }
-    const place = "The map was saved as a .kubus file. Others can open it with Import.";
+    const place = "The level was saved as a .kubus file. Others can open it with Import.";
     if (bestKeys === null) {
       return `${place} It has no best run yet.`;
     }
@@ -172,7 +172,7 @@ export class MapFiles {
   async uninstall(target: InstallTarget): Promise<string> {
     await uninstallMap(this.session.name, target);
     await this.installs.refresh();
-    return `Removed from ${TARGET_NAMES[target]}. It is still in your maps.`;
+    return `Removed from ${TARGET_NAMES[target]}. It is still in your levels.`;
   }
 
   private async mayLeaveMap(): Promise<boolean> {

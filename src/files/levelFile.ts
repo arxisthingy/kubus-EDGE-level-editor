@@ -21,10 +21,10 @@ export class OfficialLevelError extends Error {
 function requireCustomLevel(path: string, level: Level): void {
   const fileName = getFileName(path);
   if (isOfficialLevelFile(fileName)) {
-    throw new OfficialLevelError(`${fileName} is an official map. Save under a different file name.`);
+    throw new OfficialLevelError(`${fileName} is an official level. Save under a different file name.`);
   }
   if (isOfficialLevelId(level.id)) {
-    throw new OfficialLevelError(`Level ID ${level.id} belongs to an official map. Choose a different ID.`);
+    throw new OfficialLevelError(`Level ID ${level.id} belongs to an official level. Choose a different ID.`);
   }
 }
 

@@ -84,9 +84,9 @@ async function readPackedMaps(file: PackedFile, result: ImportResult): Promise<v
   const mapCount = result.maps.length;
   readMapFiles(mapFiles, result);
   if (result.maps.length === mapCount) {
-    result.problems.push(`${file.path}: no maps found in this package`);
+    result.problems.push(`${file.path}: no levels found in this package`);
   } else if (otherFileCount > 0) {
-    result.problems.push(`${file.path}: only its maps are imported, not its ${otherFileCount} other files such as looks and sounds`);
+    result.problems.push(`${file.path}: only its levels are imported, not its ${otherFileCount} other files such as looks and sounds`);
   }
 }
 
@@ -102,7 +102,7 @@ export async function importMaps(files: readonly PackedFile[]): Promise<ImportRe
     }
   }
   if (result.maps.length === 0 && result.problems.length === 0) {
-    result.problems.push("There are no maps in these files. Block images need the map's .xml file next to them.");
+    result.problems.push("There are no levels in these files. Block images need the level's .xml file next to them.");
   }
   return result;
 }

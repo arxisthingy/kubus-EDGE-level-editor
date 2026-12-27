@@ -96,7 +96,7 @@ function describeMove(advanced: AdvancedCamera, get: (level: Level) => AdvancedC
   return rows;
 }
 
-const LENS_INFO = "A small lens angle makes the map look flat, a large one makes it look deep.";
+const LENS_INFO = "A small lens angle makes the level look flat, a large one makes it look deep.";
 
 export function describeCamera(level: Level, index: number): Omit<ElementDetails, "name"> {
   const look = getLook(level, index);

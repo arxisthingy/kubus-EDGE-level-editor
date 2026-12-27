@@ -48,7 +48,7 @@ export async function listOfficialMaps(gameFolder: string): Promise<OfficialMap[
 export async function loadOfficialMap(gameFolder: string, name: string): Promise<Level> {
   requireLevelName(name);
   if (!isOfficialMap(name)) {
-    throw new Error(`${name} is not one of the game's own maps`);
+    throw new Error(`${name} is not one of the game's own levels`);
   }
   return loadLevelFile(getMapPath(gameFolder, name));
 }

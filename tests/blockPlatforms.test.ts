@@ -145,7 +145,7 @@ test("a wide platform with a trail starts together in a preview", () => {
   assert.deepEqual(listFinalCells(level, simulation), sortCells(cells));
 });
 
-test("a chosen height is picked in its own layer and can raise the map", () => {
+test("a chosen height is picked in its own layer and can raise the level", () => {
   const level = createMap([{ x: 4, y: 4, z: 1 }]);
   const lookDown = { origin: { x: 4.5, y: 4.5, z: 30 }, direction: { x: 0, y: 0, z: -1 } };
   assert.deepEqual(pickInLayer(level.size, lookDown, 5), { x: 4, y: 4, z: 5 });

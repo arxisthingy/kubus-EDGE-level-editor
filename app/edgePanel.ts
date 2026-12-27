@@ -29,7 +29,7 @@ function createRideMark({ cell, landing, edgeTicks }: EdgeRide): FloorMark {
 function describeAnswer({ rides, isComplete }: EdgeAnswer): string {
   let end = "";
   if (!isComplete) {
-    end = " The map is too large to look everywhere, so there can be more.";
+    end = " The level is too large to look everywhere, so there can be more.";
   }
   if (rides.length === 0) {
     return `No moving part was found that can carry the cube on its edge.${end}`;

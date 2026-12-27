@@ -40,7 +40,7 @@ afterEach(async () => {
   await rm(folder, { recursive: true });
 });
 
-test("a map installs into a copy, even twice, and leaves the original game alone", async () => {
+test("a level installs into a copy, even twice, and leaves the original game alone", async () => {
   const filesBefore = await listFiles();
   const copyFolder = join(folder, "copy");
   await createGameCopy(gameFolder, copyFolder);
@@ -83,7 +83,7 @@ test("reinstalling works after Steam restores the list, and refreshes the backup
   assert.match(await readFile(listPath, "latin1"), new RegExp(FIRST_MAP_NAME));
 });
 
-test("the backup stays original when a second map is added", async () => {
+test("the backup stays original when a second level is added", async () => {
   await installMap(gameFolder, firstMap, originalAllowed);
   const secondMap = { ...firstMap, name: "custom_second", level: { ...firstMap.level, id: 9002 } };
   await installMap(gameFolder, secondMap, originalAllowed);
@@ -94,20 +94,20 @@ test("the backup stays original when a second map is added", async () => {
   assert.ok(existsSync(join(gameFolder, "levels", "custom_second.bin")));
 });
 
-test("files and maps that are not ours are refused", async () => {
+test("files and levels that are not ours are refused", async () => {
   const foreignPath = join(gameFolder, "levels", `${FIRST_MAP_NAME}.bin`);
-  await writeFile(foreignPath, "someone else's map");
+  await writeFile(foreignPath, "someone else's level");
   await assert.rejects(installMap(gameFolder, firstMap, originalAllowed), /not installed by this tool/);
   await assert.rejects(uninstallMap(gameFolder, FIRST_MAP_NAME, originalAllowed), /not installed by this tool/);
-  assert.equal(await readFile(foreignPath, "utf8"), "someone else's map");
+  assert.equal(await readFile(foreignPath, "utf8"), "someone else's level");
   assert.equal(await readFile(listPath, "latin1"), LEVEL_LIST);
 
   const official = { ...firstMap, name: "level201" };
-  await assert.rejects(installMap(gameFolder, official, originalAllowed), /official map/);
+  await assert.rejects(installMap(gameFolder, official, originalAllowed), /official level/);
   assert.deepEqual(await readInstalledMaps(gameFolder), []);
 });
 
-test("two maps cannot share a level ID", async () => {
+test("two levels cannot share a level ID", async () => {
   await installMap(gameFolder, firstMap, originalAllowed);
   await assert.rejects(installMap(gameFolder, { ...firstMap, name: "custom_other" }, originalAllowed), /already used/);
 });

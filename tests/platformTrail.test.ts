@@ -140,7 +140,7 @@ test("the first stop takes the end of the loop along", () => {
   assert.deepEqual(waypoints.at(-1)!.position, waypoints[0]!.position);
 });
 
-test("changing one thing leaves a map without trails alone", () => {
+test("changing one thing leaves a level without trails alone", () => {
   const { level } = createSession();
   const before = JSON.stringify(level);
   keepTrails(level, () => {});

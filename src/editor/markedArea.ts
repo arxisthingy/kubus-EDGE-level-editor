@@ -88,7 +88,7 @@ export function turnArea(level: Level, area: CellArea, turn: Turn): CellArea {
   const { width, length } = level.size;
   const newCorner = { x: Math.min(corner.x, width - turned.x), y: Math.min(corner.y, length - turned.y), z: corner.z };
   if (newCorner.x < 0 || newCorner.y < 0) {
-    throw new RangeError("There is no room on the map to turn this");
+    throw new RangeError("There is no room in the level to turn this");
   }
   renumberGroups(level, area);
   placeArea(level, area, createTurn(turn, size, corner, newCorner));

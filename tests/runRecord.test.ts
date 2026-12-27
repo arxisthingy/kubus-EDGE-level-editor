@@ -84,7 +84,7 @@ test("the edge ride is found with its edge time, and stairs have none", () => {
   assert.deepEqual(listEdgeRides(stairs, 5000).rides, []);
 });
 
-test("a shared map brings its map, picture and run", async () => {
+test("a shared file brings its level, picture and run", async () => {
   const { level, keys } = findExit();
   const bytes = new TextEncoder().encode(writeSharedMap({ level, picture: PNG, bestKeys: packKeys(keys) }));
   const { maps, problems } = await importMaps([{ path: "race.kubus", bytes }]);
@@ -94,7 +94,7 @@ test("a shared map brings its map, picture and run", async () => {
   assert.equal(repeatRun(level, unpackKeys(maps[0]!.bestKeys!)).isFinished, true);
 });
 
-test("a shared map keeps its map when the rest is damaged, and other files are refused", async () => {
+test("a shared file keeps its level when the rest is damaged, and other files are refused", async () => {
   const { level } = findExit();
   const huge = PNG.slice();
   huge[16] = 0xff;
@@ -105,7 +105,7 @@ test("a shared map keeps its map when the rest is damaged, and other files are r
   assert.equal(damaged.bestKeys, null);
   assert.equal(damaged.notes.length, 2);
   assert.throws(() => readSharedMap(encode({ ...content, version: 2 })), /newer version/);
-  assert.throws(() => readSharedMap(encode({ level: content["level"] })), /not a shared map/);
+  assert.throws(() => readSharedMap(encode({ level: content["level"] })), /not a shared level/);
   const { maps, problems } = await importMaps([{ path: "broken.kubus", bytes: Uint8Array.from([1, 2, 3]) }]);
   assert.equal(maps.length, 0);
   assert.match(problems[0]!, /broken\.kubus/);

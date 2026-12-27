@@ -40,7 +40,7 @@ test("a cut layer is seen from its own top", () => {
   assert.deepEqual(pickCell(cutLevel(level, slice).seen, sight)?.block, { x: 2, y: 4, z: 0 });
 });
 
-test("pointing in an upright slice gives the cell, also above the map", () => {
+test("pointing in an upright slice gives the cell, also above the level", () => {
   const { size } = createHill();
   assert.deepEqual(pickInSlice(size, lookFromFront(3.2, 2.7), FRONT), { x: 3, y: 4, z: 2 });
   assert.deepEqual(pickInSlice(size, lookFromFront(3.2, 9.5), FRONT), { x: 3, y: 4, z: 9 });

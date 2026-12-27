@@ -124,7 +124,7 @@ function readBest(value: unknown): BestRun | null {
 function readLoss(value: unknown): Loss {
   const { cell, count } = value as Loss;
   if (!isWholeNumber(count) || count < 1 || ![cell.x, cell.y, cell.z].every(isWholeNumber)) {
-    throw new Error("The record of this map is damaged");
+    throw new Error("The record of this level is damaged");
   }
   return { cell: { x: cell.x, y: cell.y, z: cell.z }, count };
 }
@@ -136,7 +136,7 @@ export function readRecord(value: unknown): MapRecord {
   }
   const { best = null, losses = [] } = value as { best?: unknown; losses?: unknown };
   if (!Array.isArray(losses)) {
-    throw new Error("The record of this map is damaged");
+    throw new Error("The record of this level is damaged");
   }
   return { best: readBest(best), losses: losses.map(readLoss) };
 }

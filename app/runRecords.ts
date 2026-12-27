@@ -109,7 +109,7 @@ export class RunRecords {
       }
     } catch (error) {
       console.error(error);
-      this.showFailure(`The runs of this map could not be read: ${(error as Error).message}`);
+      this.showFailure(`The runs of this level could not be read: ${(error as Error).message}`);
     }
   }
 

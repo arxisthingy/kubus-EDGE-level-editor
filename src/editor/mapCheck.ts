@@ -47,7 +47,7 @@ export function checkMap(level: Level): MapProblem[] {
   const problems: MapProblem[] = [];
   const support = new MapSupport(level);
   if (level.title.trim() === "") {
-    problems.push({ isBlocking: true, message: "The map needs a title." });
+    problems.push({ isBlocking: true, message: "The level needs a title." });
   }
   if (!findLanding(level, support)) {
     problems.push({ isBlocking: true, message: "The cube has nothing to land on. Put blocks under the start or move it." });

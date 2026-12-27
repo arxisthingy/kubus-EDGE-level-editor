@@ -45,12 +45,12 @@ export async function askForNewMap(): Promise<NewMapAnswer | null> {
 
 const SECTION_NAMES: Record<string, string> = { standard: "Standard", bonus: "Bonus", extended: "Extended" };
 const EMPTY_LISTS: Record<MapSource, string> = {
-  own: "No saved maps yet. Create one with New, then save it.",
-  official: "The game's maps were not found.",
+  own: "No saved levels yet. Create one with New, then save it.",
+  official: "The game's levels were not found.",
 };
 const SOURCE_NOTES: Record<MapSource, string> = {
   own: "",
-  official: "Opens a copy that you save as a new map. The game's own map stays as it is.",
+  official: "Opens a copy that you save as a new level. The game's own level stays as it is.",
 };
 
 type ListedMap = { name: string; title: string; section?: string };
@@ -94,13 +94,13 @@ export async function askForMap(): Promise<MapChoice | null> {
       list.textContent = EMPTY_LISTS[getSource()];
     }
     if (shown.length === 0 && words !== "") {
-      list.textContent = "No map has this title.";
+      list.textContent = "No level has this title.";
     }
   };
   const load = async () => {
     const source = getSource();
     getElement("open-note", HTMLParagraphElement).textContent = SOURCE_NOTES[source];
-    list.textContent = "Reading the maps";
+    list.textContent = "Reading the levels";
     try {
       const listed = await listMaps(source);
       if (source === getSource()) {

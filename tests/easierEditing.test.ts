@@ -41,7 +41,7 @@ function createShadow(level: Level): MapSupport {
   return new MapSupport(level);
 }
 
-test("an arrow moves things along its own axis and keeps them in the map", () => {
+test("an arrow moves things along its own axis and keeps them in the level", () => {
   const platform: Movable = { kind: "element", element: { kind: "platform", index: 0 } };
   const cell = { x: 4, y: 3, z: 1 };
   const area = { from: cell, to: cell };
@@ -118,7 +118,7 @@ test("every time keeps its value when shown in seconds", () => {
   }
 });
 
-test("a new map can start empty and is still playable", () => {
+test("a new level can start empty and is still playable", () => {
   const empty = createNewMap(9002, "test", SIZE, "empty");
   assert.equal(countBlocks(empty), 10);
   assert.equal(countBlocks(createMap()), SIZE.width * SIZE.length);

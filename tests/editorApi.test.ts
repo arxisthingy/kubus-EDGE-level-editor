@@ -62,7 +62,7 @@ test("requests from other websites are refused", async () => {
   assert.equal(await (await fetch(address)).text(), "page");
 });
 
-test("a map can be saved, listed, opened and installed", async () => {
+test("a level can be saved, listed, opened and installed", async () => {
   const bytes = writeLevel(createFirstMap());
   assert.equal((await send("PUT", `/api/maps/${FIRST_MAP_NAME}`, bytes)).status, 200);
   assert.equal((await send("PUT", `/api/maps/${FIRST_MAP_NAME}`, bytes)).status, 400);
@@ -70,7 +70,7 @@ test("a map can be saved, listed, opened and installed", async () => {
   assert.deepEqual(await readdir(join(folder, "maps")), [`${FIRST_MAP_NAME}.bin`]);
 
   const { maps, freeLevelId } = (await (await send("GET", "/api/maps")).json()) as { maps: unknown[]; freeLevelId: number };
-  assert.deepEqual(maps, [{ name: FIRST_MAP_NAME, title: "my first map", levelId: 9001 }]);
+  assert.deepEqual(maps, [{ name: FIRST_MAP_NAME, title: "my first level", levelId: 9001 }]);
   assert.equal(freeLevelId, 9002);
   const loaded = new Uint8Array(await (await send("GET", `/api/maps/${FIRST_MAP_NAME}`)).arrayBuffer());
   assert.deepEqual(loaded, bytes);
@@ -86,7 +86,7 @@ test("a map can be saved, listed, opened and installed", async () => {
   assert.ok(existsSync(join(steamFolder, "levels", `${FIRST_MAP_NAME}.bin`)));
 });
 
-test("only the games on this computer are offered, and a map can be taken out again", async () => {
+test("only the games on this computer are offered, and a level can be taken out again", async () => {
   const readInstalls = async () => (await send("GET", "/api/installs")).json();
   const copyPath = `/api/maps/${FIRST_MAP_NAME}/install/copy`;
   const steamPath = `/api/maps/${FIRST_MAP_NAME}/install/steam`;
@@ -105,7 +105,7 @@ test("only the games on this computer are offered, and a map can be taken out ag
   assert.deepEqual(await readInstalls(), { steam: [], copy: [FIRST_MAP_NAME] });
 });
 
-test("unplayable maps, shared IDs, bad names and damaged data are refused", async () => {
+test("unplayable levels, shared IDs, bad names and damaged data are refused", async () => {
   const level = createFirstMap();
   assert.equal((await send("PUT", "/api/maps/custom_same_id", writeLevel(level))).status, 400);
   level.id = 9005;
@@ -130,14 +130,14 @@ test("game art is read only from the asset folders", async () => {
   assert.equal((await fetch(`${address}/api/assets/textures/0123456789ABCDEF`)).status, 403);
 });
 
-test("the game's own maps can be read but never written", async () => {
+test("the game's own levels can be read but never written", async () => {
   const bytes = writeLevel(createFirstMap());
   const list = '<levels><standard><level filename="level201" /></standard><bonus><level filename="ending_bonus"/><level filename="custom_x"/></bonus></levels>';
   const originalList = await readFile(join(steamFolder, "levels", "mapping.xml"));
   await writeFile(join(steamFolder, "levels", "mapping.xml"), list);
   await writeFile(join(steamFolder, "levels", "level201.bin"), bytes);
   const { maps } = (await (await send("GET", "/api/official")).json()) as { maps: unknown[] };
-  assert.deepEqual(maps, [{ name: "level201", title: "my first map", section: "standard" }]);
+  assert.deepEqual(maps, [{ name: "level201", title: "my first level", section: "standard" }]);
   assert.deepEqual(new Uint8Array(await (await send("GET", "/api/official/level201")).arrayBuffer()), bytes);
   assert.equal((await send("GET", "/api/official/custom_x")).status, 400);
   assert.equal((await send("PUT", "/api/official/level201", bytes)).status, 404);
@@ -152,7 +152,7 @@ test("uploaded files are read without saving anything", async () => {
   form.append("file", new File([Buffer.from(writeLevel(createFirstMap()))], "level500.bin"));
   const response = await fetch(`${address}/api/import`, { method: "POST", headers, body: form });
   const { maps, problems } = (await response.json()) as { maps: { title: string }[]; problems: string[] };
-  assert.deepEqual([maps.map((map) => map.title), problems], [["my first map"], []]);
+  assert.deepEqual([maps.map((map) => map.title), problems], [["my first level"], []]);
   assert.deepEqual(await readdir(join(folder, "maps")), before);
 });
 
@@ -167,7 +167,7 @@ function sendValue(method: string, path: string, value: unknown): Promise<Respon
   return send(method, path, new TextEncoder().encode(JSON.stringify(value)));
 }
 
-test("runs are kept per map, and damaged ones are refused", async () => {
+test("runs are kept per level, and damaged ones are refused", async () => {
   const path = "/api/maps/custom_first_map/record";
   assert.deepEqual(await (await send("GET", path)).json(), { best: null, losses: [] });
   const record = { best: { keys: "12e3x", isShared: false }, losses: [{ cell: { x: 1, y: 2, z: 1 }, count: 2 }] };

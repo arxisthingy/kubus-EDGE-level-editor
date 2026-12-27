@@ -58,7 +58,7 @@
 
     <main>
       <div id="view-area">
-      <canvas id="view" aria-label="3D view of the map"></canvas>
+      <canvas id="view" aria-label="3D view of the level"></canvas>
       <output id="balance" aria-hidden="true" hidden></output>
       <p id="message" role="status"></p>
       <figure id="game-preview" hidden>
@@ -79,7 +79,7 @@
         <button type="button" id="play" title="P">Play</button>
         <button type="button" id="stop" title="Escape" disabled>Stop</button>
         <button type="button" id="timeline-toggle" aria-pressed="false" aria-controls="timeline">Timeline</button>
-        <p id="play-note" hidden>Not exactly like EDGE <button type="button" class="info" popovertarget="info" aria-label="About how Play differs from EDGE" data-info="Play imitates EDGE. Its rules were measured from the real game, but not all of them.&#10;Timing, physics, the camera and looks can differ, so a route or ride that works here can fail there.&#10;To be sure, install the map and play it in EDGE.">?</button></p>
+        <p id="play-note" hidden>Not exactly like EDGE <button type="button" class="info" popovertarget="info" aria-label="About how Play differs from EDGE" data-info="Play imitates EDGE. Its rules were measured from the real game, but not all of them.&#10;Timing, physics, the camera and looks can differ, so a route or ride that works here can fail there.&#10;To be sure, install the level and play it in EDGE.">?</button></p>
       </div>
       <div id="view-corner" inert>
         <div id="view-angles" role="group" aria-label="View from">
@@ -88,7 +88,7 @@
           <button type="button" data-angle="front" data-key="f" title="F" aria-pressed="false">Front</button>
           <button type="button" data-angle="side" data-key="e" title="E" aria-pressed="false">Side</button>
         </div>
-        <button type="button" id="reset-view" title="Shows the whole map">Fit</button>
+        <button type="button" id="reset-view" title="Shows the whole level">Fit</button>
       </div>
       </div>
       <section id="timeline" aria-label="Timeline" hidden>
@@ -105,7 +105,7 @@
     <aside class="panel" aria-label="Settings" inert>
       <div id="map-panel">
       <section aria-labelledby="check-heading">
-        <h2 id="check-heading">Map check</h2>
+        <h2 id="check-heading">Level check</h2>
         <ul id="problems" aria-live="polite"></ul>
         <button type="button" id="finish-start">Can it be finished?</button>
         <p id="finish-answer" aria-live="polite"></p>
@@ -156,7 +156,7 @@
         <label class="field">Music<select name="music"></select></label>
         <button type="button" id="listen" aria-pressed="false">Listen</button>
         <label class="field">Zoom at the start<select name="zoom"></select></label>
-        <div class="with-info"><label class="field">Lens at the start<input name="lens" type="number" min="1" max="120" required /></label><button type="button" class="info" popovertarget="info" aria-label="About the lens" data-info="22 is normal. A smaller lens makes the map look flat, a larger one makes it look deep.">?</button></div>
+        <div class="with-info"><label class="field">Lens at the start<input name="lens" type="number" min="1" max="120" required /></label><button type="button" class="info" popovertarget="info" aria-label="About the lens" data-info="22 is normal. A smaller lens makes the level look flat, a larger one makes it look deep.">?</button></div>
         <button type="button" id="preview-start" aria-pressed="false">Preview the start</button>
         <fieldset class="field-row times">
           <legend>Rank times in seconds</legend>
@@ -174,7 +174,7 @@
       </section>
 
       <section aria-labelledby="install-heading">
-        <div class="heading-row"><h2 id="install-heading">Play it in EDGE</h2><button type="button" class="info" popovertarget="info" aria-label="About installing" data-info="Close EDGE first. The map is saved, then added at the end of the bonus levels. The game's own maps are not changed, and you can remove the map here again.">?</button></div>
+        <div class="heading-row"><h2 id="install-heading">Play it in EDGE</h2><button type="button" class="info" popovertarget="info" aria-label="About installing" data-info="Close EDGE first. The level is saved, then added at the end of the bonus levels. The game's own levels are not changed, and you can remove the level here again.">?</button></div>
         <div class="button-stack">
           <button type="button" id="install-steam">Install in EDGE</button>
           <button type="button" id="uninstall-steam" hidden>Remove from EDGE</button>
@@ -260,7 +260,7 @@
 
     <dialog id="new-dialog" aria-labelledby="new-heading">
       <form method="dialog">
-        <h2 id="new-heading">New map</h2>
+        <h2 id="new-heading">New level</h2>
         <label class="field">Title<input name="title" maxlength="60" required autocomplete="off" /></label>
         <div class="field-row">
           <label class="field">Width<input name="width" type="number" value="16" required /></label>
@@ -275,18 +275,18 @@
         <p class="error" role="alert"></p>
         <div class="button-row">
           <button type="button" class="cancel">Cancel</button>
-          <button type="submit" value="create" class="primary">Create map</button>
+          <button type="submit" value="create" class="primary">Create level</button>
         </div>
       </form>
     </dialog>
 
     <dialog id="open-dialog" aria-labelledby="open-heading">
       <form method="dialog">
-        <h2 id="open-heading">Open map</h2>
+        <h2 id="open-heading">Open level</h2>
         <fieldset class="choices">
           <legend>Show</legend>
-          <label><input type="radio" name="source" value="own" checked /><span>My maps</span></label>
-          <label><input type="radio" name="source" value="official" /><span>The game's maps</span></label>
+          <label><input type="radio" name="source" value="own" checked /><span>My levels</span></label>
+          <label><input type="radio" name="source" value="official" /><span>The game's levels</span></label>
         </fieldset>
         <p id="open-note"></p>
         <input type="search" id="map-search" aria-label="Search by title" placeholder="Search by title" autocomplete="off" />
@@ -297,14 +297,14 @@
 
     <dialog id="import-dialog" aria-labelledby="import-heading">
       <form method="dialog">
-        <div class="heading-row"><h2 id="import-heading">Import maps</h2><button type="button" class="info" popovertarget="info" aria-label="About the files" data-info="From Kubus: a shared .kubus map.&#10;From EdgeTool: an .edgemod package, .bin levels, or a decompiled .xml together with all of its .png images.">?</button></div>
+        <div class="heading-row"><h2 id="import-heading">Import levels</h2><button type="button" class="info" popovertarget="info" aria-label="About the files" data-info="From Kubus: a shared .kubus level.&#10;From EdgeTool: an .edgemod package, .bin levels, or a decompiled .xml together with all of its .png images.">?</button></div>
         <input type="file" id="import-files" aria-label="Files to import" multiple accept=".kubus,.edgemod,.7z,.zip,.bin,.xml,.png" />
         <p id="import-progress" role="status"></p>
         <fieldset id="import-found" class="choices"></fieldset>
         <ul id="import-notes"></ul>
         <label class="field" id="import-install">Then
           <select name="target">
-            <option value="none">Only add them to my maps</option>
+            <option value="none">Only add them to my levels</option>
             <option value="steam">Install them in EDGE</option>
             <option value="copy" id="import-to-copy" hidden disabled>Install them in the test copy</option>
           </select>
@@ -349,7 +349,7 @@
           <dt>Arrow keys, WASD</dt><dd>Roll the cube</dd>
           <dt>Escape</dt><dd>Stop</dd>
         </dl>
-        <p>Play imitates EDGE and is not exact. Test a map in EDGE before you share it.</p>
+        <p>Play imitates EDGE and is not exact. Test a level in EDGE before you share it.</p>
         <div class="button-row"><button type="submit" value="close" class="primary">Close</button></div>
       </form>
     </dialog>

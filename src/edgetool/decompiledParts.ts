@@ -122,7 +122,7 @@ export class PartReader {
     for (const { kind, name, set, owner } of this.links) {
       const index = this.names[kind].get(name);
       if (index === undefined) {
-        this.notes.push(`${owner} names a ${kind} called "${name}" that is not in the map.`);
+        this.notes.push(`${owner} names a ${kind} called "${name}" that is not in the level.`);
       }
       set(index ?? NO_TARGET);
     }
@@ -262,7 +262,7 @@ export class PartReader {
       button.placement = placement;
       this.link("platform", platformName, "A button", (index) => {
         if (index === NO_TARGET) {
-          throw new Error(`A button rides on "${platformName}", which is not in the map`);
+          throw new Error(`A button rides on "${platformName}", which is not in the level`);
         }
         placement.platformIndex = index;
       });

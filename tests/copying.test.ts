@@ -99,7 +99,7 @@ test("a copied platform follows its own first piece", () => {
   assert.equal(session.level.movingPlatforms[3]!.waypoints.length, 1);
 });
 
-test("a pasted clip stays on the map, and one that is too large is refused", () => {
+test("a pasted clip stays on the level, and one that is too large is refused", () => {
   const level = createBlockTestLevel();
   const clip = copyArea(level, AREA);
   assert.deepEqual(findPastePlace(level, clip, { x: 0, y: 0, z: 1 }), { x: 0, y: 0, z: 1 });

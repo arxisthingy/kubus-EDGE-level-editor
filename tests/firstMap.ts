@@ -40,7 +40,7 @@ function addRaisedBlocks(level: Level): void {
 export function createFirstMap(): Level {
   const level = createEmptyLevel({
     id: FIRST_MAP_ID,
-    title: "my first map",
+    title: "my first level",
     size: { width: 16, length: 10, height: 2 },
     spawnPoint: { x: 2, y: 5, z: SPAWN_DROP_HEIGHT },
     exitPoint: { x: 13, y: 5, z: FLOOR_HEIGHT },

@@ -67,7 +67,7 @@ test("a damaged image is refused", () => {
   assert.throws(() => readRedImage(FLOOR.slice(0, 60)));
 });
 
-test("a decompiled level becomes a map with its blocks and settings", async () => {
+test("a decompiled level keeps its blocks and settings", async () => {
   const { level } = await importXml("", 'Zoom="3" Music="4" TimeThresholds="1, 2, 3, 4, 9"');
   assert.equal(level.title, "a & b");
   assert.deepEqual(level.timeThresholds, [1, 2, 3, 4, 9]);
@@ -120,7 +120,7 @@ test("the attribute names of EdgeTool's first versions are understood", async ()
   assert.deepEqual([lens!.advanced!.value, lens!.advanced!.valueIsAngle, normal!.advanced!.reset], [24, true, true]);
 });
 
-test("maps are found in 7z and zip packages, and other files are only counted", { skip: isTarMissing }, async (context) => {
+test("levels are found in 7z and zip packages, and other files are only counted", { skip: isTarMissing }, async (context) => {
   const folder = await mkdtemp(join(tmpdir(), "edgetool-test-"));
   context.after(() => rm(folder, { recursive: true }));
   await mkdir(join(folder, "levels"));
@@ -141,10 +141,10 @@ test("maps are found in 7z and zip packages, and other files are only counted", 
   }
 });
 
-test("files without maps are explained", async () => {
+test("files without levels are explained", async () => {
   const describe = async (path: string, bytes: Uint8Array) => (await importMaps([{ path, bytes }])).problems;
   assert.match((await describe("a.edgemod", new Uint8Array(40)))[0]!, isTarMissing ? /needs bsdtar/ : /could not be unpacked/);
-  assert.match((await describe("a.0.png", FLOOR))[0]!, /no maps/);
+  assert.match((await describe("a.0.png", FLOOR))[0]!, /no levels/);
   const xml = new TextEncoder().encode(`<Level ID="1" ${SIZE_ATTRIBUTES} />`);
   assert.match((await describe("a.xml", xml))[0]!, /block images are missing/);
 });
