@@ -1,6 +1,6 @@
 # Kubus
 
-An unofficial map editor for [EDGE](https://store.steampowered.com/app/38740). Build a map in 3D, play it in the editor, then add it to your own copy of the game.
+An unofficial level editor for [EDGE](https://store.steampowered.com/app/38740). Build a map in 3D, play it in the editor, then add it to your own copy of the game.
 
 Not made or endorsed by Mobigame or Two Tribes.
 
