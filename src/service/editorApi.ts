@@ -13,6 +13,7 @@ import type { MapRecord } from "../simulation/runRecord.ts";
 import type { PackedFile } from "../edgetool/packageReader.ts";
 import { isGameCopy } from "../game/gameCopy.ts";
 import { readInstalledMaps } from "../game/installRecord.ts";
+import { loadBonusLevels } from "../game/gameLevels.ts";
 import { installMap, uninstallMap } from "../game/mapInstaller.ts";
 import type { InstallOptions } from "../game/mapInstaller.ts";
 import { listOfficialMaps, loadOfficialMap } from "../game/officialMaps.ts";
@@ -22,6 +23,7 @@ import { listNames, readBytes } from "../system/computer.ts";
 import { joinPath } from "../system/paths.ts";
 import { decodeText } from "../system/text.ts";
 import type { MapLibrary } from "./mapLibrary.ts";
+import { createCopyFinder } from "./ownCopy.ts";
 
 /** Other websites cannot send this header, so they cannot reach the API through the user's browser. */
 export const API_HEADER = "x-edge-mod-tool";
@@ -168,10 +170,12 @@ async function readUploadedFiles(request: Request): Promise<PackedFile[]> {
   return Promise.all(files.map(async (file) => ({ path: file.name, bytes: new Uint8Array(await file.arrayBuffer()) })));
 }
 
-async function sendImportedMaps(request: Request): Promise<Response> {
+async function sendImportedMaps({ library, steamFolder }: EditorApiOptions, request: Request): Promise<Response> {
   const { maps, problems } = await importMaps(await readUploadedFiles(request));
+  const findCopy = createCopyFinder(await library.loadAll(), await loadBonusLevels(steamFolder));
   const found = maps.map(({ fileName, level, notes, picture, bestKeys }) => ({
     title: level.title || fileName,
+    ownCopy: findCopy(level, level.title || fileName),
     notes,
     content: encodeBytes(writeLevel(level)),
     picture: picture && encodeBytes(picture),
@@ -233,7 +237,7 @@ async function handleRequest(options: EditorApiOptions, request: Request): Promi
     return createJson(200, { maps, freeLevelId });
   }
   if (url.pathname === "/api/import" && request.method === "POST") {
-    return sendImportedMaps(request);
+    return sendImportedMaps(options, request);
   }
   if (url.pathname === "/api/official" && request.method === "GET") {
     return createJson(200, { maps: await listOfficialMaps(options.steamFolder) });

@@ -13,11 +13,33 @@ import { describeRun } from "./runPanel.ts";
 export type ImportTarget = InstallTarget | "none";
 export type ImportAnswer = { maps: FoundMap[]; target: ImportTarget };
 
-function countMaps(count: number): string {
-  if (count === 1) {
-    return "1 level found.";
+function countMaps(maps: readonly FoundMap[]): string {
+  const ownedCount = maps.filter((map) => map.ownCopy?.isSame).length;
+  if (maps.length === 1) {
+    return ownedCount === 1 ? "1 level found, and you already have it." : "1 level found.";
   }
-  return `${count} levels found.`;
+  if (ownedCount === 0) {
+    return `${maps.length} levels found.`;
+  }
+  return `${maps.length} levels found. You already have ${ownedCount} of them.`;
+}
+
+function describeOwnCopy({ title, ownCopy }: FoundMap): string {
+  if (!ownCopy) {
+    return "";
+  }
+  if (!ownCopy.isSame) {
+    return "You have a different level with this title. Yours is kept.";
+  }
+  const places: string[] = [];
+  if (ownCopy.isOwn) {
+    places.push("your levels");
+  }
+  if (ownCopy.isInGame) {
+    places.push("EDGE");
+  }
+  const otherTitle = ownCopy.title === title ? "" : ` as ${ownCopy.title}`;
+  return `Already in ${places.join(" and ")}${otherTitle}. Tick it to add it again.`;
 }
 
 /** Played again, because a stored time could be faked. */
@@ -46,14 +68,13 @@ function createChoice(map: FoundMap): HTMLLabelElement {
   const label = document.createElement("label");
   const input = document.createElement("input");
   input.type = "checkbox";
-  input.checked = true;
+  input.checked = !map.ownCopy?.isSame;
   const title = document.createElement("span");
   title.textContent = map.title;
   label.append(input, title);
-  const best = describeBest(map);
-  if (best) {
+  for (const text of [describeOwnCopy(map), describeBest(map)].filter(Boolean)) {
     const note = document.createElement("small");
-    note.textContent = best;
+    note.textContent = text;
     title.append(note);
   }
   if (map.picture) {
@@ -84,7 +105,7 @@ export async function askForImport(): Promise<ImportAnswer | null> {
     list.replaceChildren(...maps.map(createChoice));
     notes.replaceChildren(...lines.map(createNote));
     progress.textContent = text;
-    button.disabled = maps.length === 0;
+    button.disabled = listChosen().length === 0;
   };
   files.onchange = async () => {
     const chosen = [...files.files!];
@@ -98,7 +119,7 @@ export async function askForImport(): Promise<ImportAnswer | null> {
       const { maps, problems } = await readImport(chosen);
       // Other files may have been chosen meanwhile.
       if (read === readCount) {
-        show(maps, [...problems, ...maps.flatMap((map) => map.notes.map((note) => `${map.title}: ${note}`))], countMaps(maps.length));
+        show(maps, [...problems, ...maps.flatMap((map) => map.notes.map((note) => `${map.title}: ${note}`))], countMaps(maps));
       }
     } catch (error) {
       if (read === readCount) {

@@ -1,6 +1,6 @@
 {
   "productName": "Kubus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "app.kubus.level-editor",
   "build": { "frontendDist": "../dist" },
   "app": {

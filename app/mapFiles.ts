@@ -40,12 +40,14 @@ function describeImport(addedCount: number, chosenCount: number): string {
 export class MapFiles {
   private readonly session: EditorSession;
   private readonly installs: InstallPanel;
+  private readonly showProgress: (text: string) => void;
   private hasFile: boolean;
 
-  constructor(session: EditorSession, installs: InstallPanel, hasFile: boolean) {
+  constructor(session: EditorSession, installs: InstallPanel, hasFile: boolean, showProgress: (text: string) => void) {
     this.session = session;
     this.installs = installs;
     this.hasFile = hasFile;
+    this.showProgress = showProgress;
   }
 
   /** Actions return the message to show, or null when canceled. */
@@ -87,7 +89,8 @@ export class MapFiles {
     }
     const added: string[] = [];
     const failures: string[] = [];
-    for (const map of answer.maps) {
+    for (const [index, map] of answer.maps.entries()) {
+      this.showProgress(`Adding ${index + 1} of ${answer.maps.length}: ${map.title}. Keep Kubus open and EDGE closed.`);
       try {
         added.push(await this.addImported(map));
         await this.installImported(added.at(-1)!, answer.target);

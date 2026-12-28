@@ -11,6 +11,7 @@ import type { Level } from "../src/level/levelTypes.ts";
 import { decodeBytes } from "../src/share/sharedMap.ts";
 import { readRecord } from "../src/simulation/runRecord.ts";
 import type { MapRecord } from "../src/simulation/runRecord.ts";
+import type { OwnCopy } from "../src/service/ownCopy.ts";
 import { callService } from "./pageService.ts";
 
 const HEADERS = { "x-edge-mod-tool": "1" };
@@ -18,7 +19,7 @@ const HEADERS = { "x-edge-mod-tool": "1" };
 export type MapSummary = { name: string; title: string; levelId: number };
 export type OfficialMap = { name: string; title: string; section: string };
 /** Not saved yet. */
-export type FoundMap = { title: string; level: Level; notes: string[]; picture: Uint8Array | null; bestKeys: string | null };
+export type FoundMap = { title: string; ownCopy: OwnCopy | null; level: Level; notes: string[]; picture: Uint8Array | null; bestKeys: string | null };
 export type KeptPiece = OwnPiece & { id: string };
 export type MapListing = { maps: MapSummary[]; freeLevelId: number };
 export class GameMissingError extends Error {
@@ -67,7 +68,7 @@ export async function readImport(files: File[]): Promise<{ maps: FoundMap[]; pro
   const form = new FormData();
   files.forEach((file) => form.append("file", file));
   const answer = (await (await send("POST", "/api/import", form)).json()) as {
-    maps: { title: string; notes: string[]; content: string; picture: string | null; bestKeys: string | null }[];
+    maps: { title: string; ownCopy: OwnCopy | null; notes: string[]; content: string; picture: string | null; bestKeys: string | null }[];
     problems: string[];
   };
   const readPicture = (text: string | null) => {
@@ -76,8 +77,9 @@ export async function readImport(files: File[]): Promise<{ maps: FoundMap[]; pro
     }
     return decodeBytes(text);
   };
-  const maps = answer.maps.map(({ title, notes, content, picture, bestKeys }) => ({
+  const maps = answer.maps.map(({ title, ownCopy, notes, content, picture, bestKeys }) => ({
     title,
+    ownCopy,
     notes,
     level: readLevel(decodeBytes(content)),
     picture: readPicture(picture),

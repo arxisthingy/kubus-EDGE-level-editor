@@ -548,7 +548,7 @@ async function start(): Promise<void> {
     },
     getBestKeys: () => (records.usableRun && records.best?.keys) ?? null,
   };
-  const save = connectFiles(session, selection, new MapFiles(session, installs, hasFile), shared, view, tools);
+  const save = connectFiles(session, selection, new MapFiles(session, installs, hasFile, (text) => showMessage(text, false)), shared, view, tools);
   const angles = new ViewAngles((angle) => {
     tools.setAngle(angle);
     showHint(tools);

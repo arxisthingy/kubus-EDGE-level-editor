@@ -13,6 +13,8 @@ On a Mac, use Cmd in place of Ctrl, and the delete key to remove things.
 | Import | Reads `.kubus`, `.bin` and `.edgemod` files, and EdgeTool `.xml` levels together with their `.png` images. |
 | Share | Saves one `.kubus` file with the level, a picture and your best run. |
 
+A level you already have is not ticked when you import it again. Tick it if you want a second copy.
+
 From an `.edgemod` package only the levels are taken, not its textures, sounds or models.
 
 ## Views and height

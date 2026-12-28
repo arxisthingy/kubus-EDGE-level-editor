@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { eraseBlocks } from "../src/editor/mapEditing.ts";
 import { createGameCopy } from "../src/game/gameCopy.ts";
+import type { Level } from "../src/level/levelTypes.ts";
 import { writeLevel } from "../src/level/levelWriter.ts";
 import { readOwnPiece } from "../src/editor/ownPiece.ts";
 import { READY_PIECES } from "../src/editor/readyPieces.ts";
@@ -17,6 +18,7 @@ import { readRecord } from "../src/simulation/runRecord.ts";
 import { API_HEADER, createEditorApi } from "../src/service/editorApi.ts";
 import { createNodeHandler } from "../src/service/nodeServer.ts";
 import { MapLibrary } from "../src/service/mapLibrary.ts";
+import type { OwnCopy } from "../src/service/ownCopy.ts";
 import { createFirstMap, FIRST_MAP_NAME } from "./firstMap.ts";
 
 const LEVEL_LIST = "<levels><bonus></bonus></levels>";
@@ -154,6 +156,29 @@ test("uploaded files are read without saving anything", async () => {
   const { maps, problems } = (await response.json()) as { maps: { title: string }[]; problems: string[] };
   assert.deepEqual([maps.map((map) => map.title), problems], [["my first level"], []]);
   assert.deepEqual(await readdir(join(folder, "maps")), before);
+});
+
+test("a level that was imported before is recognised", async () => {
+  const read = async (level: Level) => {
+    const form = new FormData();
+    form.append("file", new File([Buffer.from(writeLevel(level))], "level500.bin"));
+    const response = await fetch(`${address}/api/import`, { method: "POST", headers, body: form });
+    return ((await response.json()) as { maps: { ownCopy: OwnCopy | null }[] }).maps[0]!.ownCopy;
+  };
+  const first = createFirstMap();
+  const level = { ...first, id: 500, title: "Shared before", exitPoint: { ...first.exitPoint, y: first.exitPoint.y - 1 } };
+  assert.equal(await read(level), null);
+  assert.equal((await send("PUT", "/api/maps/custom_shared_before", writeLevel({ ...level, id: 9050 }))).status, 200);
+  assert.deepEqual(await read(level), { title: "Shared before", isSame: true, isOwn: true, isInGame: false });
+  assert.deepEqual(await read({ ...level, title: "Renamed" }), { title: "Shared before", isSame: true, isOwn: true, isInGame: false });
+  const changed = { ...level, title: "shared BEFORE", exitPoint: { ...level.exitPoint, x: level.exitPoint.x - 1 } };
+  assert.deepEqual(await read(changed), { title: "Shared before", isSame: false, isOwn: true, isInGame: false });
+
+  assert.equal((await send("POST", "/api/maps/custom_shared_before/install/steam")).status, 200);
+  await rm(join(folder, "maps", "custom_shared_before.bin"));
+  assert.deepEqual(await read(level), { title: "Shared before", isSame: true, isOwn: false, isInGame: true });
+  await writeFile(join(steamFolder, "levels", "custom_shared_before.bin"), "damaged");
+  assert.equal(await read(level), null);
 });
 
 test("music is found by its number", async () => {

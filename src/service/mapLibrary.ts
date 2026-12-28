@@ -4,6 +4,7 @@
  * Public API: MapLibrary, MapSummary.
  */
 import { loadLevelFile, saveLevelFile } from "../files/levelFile.ts";
+import type { NamedLevel } from "../game/gameLevels.ts";
 import { requireLevelName } from "../game/levelList.ts";
 import type { Level } from "../level/levelTypes.ts";
 import { listNames, makeFolder } from "../system/computer.ts";
@@ -21,15 +22,14 @@ export class MapLibrary {
     this.folder = folder;
   }
 
-  async list(): Promise<MapSummary[]> {
+  async loadAll(): Promise<NamedLevel[]> {
     const fileNames = (await listNames(this.folder)).filter((fileName) => fileName.endsWith(MAP_EXTENSION));
-    return Promise.all(
-      fileNames.sort().map(async (fileName) => {
-        const name = removeExtension(fileName);
-        const { title, id } = await this.load(name);
-        return { name, title, levelId: id };
-      }),
-    );
+    const names = fileNames.sort().map(removeExtension);
+    return Promise.all(names.map(async (name) => ({ name, level: await this.load(name) })));
+  }
+
+  async list(): Promise<MapSummary[]> {
+    return (await this.loadAll()).map(({ name, level }) => ({ name, title: level.title, levelId: level.id }));
   }
 
   async load(name: string): Promise<Level> {

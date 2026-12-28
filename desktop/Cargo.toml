@@ -1,6 +1,6 @@
 [package]
 name = "kubus"
-version = "1.0.0"
+version = "1.0.1"
 description = "Unofficial level editor for EDGE"
 edition = "2024"
 publish = false
